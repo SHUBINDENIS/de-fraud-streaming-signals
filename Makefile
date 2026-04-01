@@ -6,7 +6,7 @@ TOPIC ?= fraud.transactions.v1
 MESSAGES ?= 20
 SPARK_PACKAGES ?= org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.postgresql:postgresql:42.7.5
 
-.PHONY: bootstrap install up down logs lint test validate ci spark-submit produce inspect-table inspect-topic help
+.PHONY: bootstrap install up down logs lint test validate ci spark-submit produce list-scenarios inspect-table inspect-topic inspect-dlq inspect-late-topic help
 
 bootstrap:
 	@test -f .env || cp .env.example .env
@@ -44,11 +44,20 @@ spark-submit:
 produce:
 	$(PYTHON) -m de_fraud_streaming_signals.cli produce --scenario $(SCENARIO)
 
+list-scenarios:
+	$(PYTHON) -m de_fraud_streaming_signals.cli scenarios
+
 inspect-table:
 	$(PYTHON) -m de_fraud_streaming_signals.cli inspect --table $(TABLE) --limit $(LIMIT)
 
 inspect-topic:
 	docker compose exec kafka bash -lc "/opt/bitnami/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic $(TOPIC) --from-beginning --max-messages $(MESSAGES)"
+
+inspect-dlq:
+	$(MAKE) inspect-topic TOPIC=fraud.transactions.dlq.v1 MESSAGES=$(MESSAGES)
+
+inspect-late-topic:
+	$(MAKE) inspect-topic TOPIC=fraud.transactions.late.v1 MESSAGES=$(MESSAGES)
 
 ci: lint test validate
 
@@ -64,6 +73,9 @@ help:
 	"validate      - verify repository structure and README sections" \
 	"spark-submit  - submit the Structured Streaming job to local Spark" \
 	"produce       - publish a scenario to Kafka (SCENARIO=name)" \
+	"list-scenarios - print available producer scenarios" \
 	"inspect-table - print rows from Postgres result tables" \
 	"inspect-topic - read messages from a Kafka topic" \
+	"inspect-dlq   - inspect the DLQ topic" \
+	"inspect-late-topic - inspect the late-events topic" \
 	"ci            - run local CI suite"

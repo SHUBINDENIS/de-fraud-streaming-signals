@@ -12,6 +12,7 @@ REQUIRED_PATHS = [
     ROOT / ".github" / "workflows" / "ci.yml",
     ROOT / "docs" / "architecture.md",
     ROOT / "docs" / "runbook.md",
+    ROOT / "docs" / "README.md",
     ROOT / "docker" / "postgres" / "init" / "01_fraud_sink.sql",
     ROOT / "data" / "sample" / "events" / "baseline.jsonl",
     ROOT / "data" / "sample" / "events" / "late_events.jsonl",
@@ -23,6 +24,8 @@ REQUIRED_PATHS = [
     ROOT / "src" / "de_fraud_streaming_signals" / "sink" / "postgres.py",
     ROOT / "src" / "schemas" / "fraud_event.json",
     ROOT / "tests" / "test_scaffold.py",
+    ROOT / "tests" / "test_cli.py",
+    ROOT / "tests" / "test_job_contract.py",
     ROOT / "tests" / "test_validation.py",
     ROOT / "tests" / "test_signals.py",
 ]

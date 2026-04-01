@@ -31,13 +31,13 @@ make inspect-topic TOPIC=fraud.transactions.v1 MESSAGES=10
 Inspect DLQ:
 
 ```bash
-make inspect-topic TOPIC=fraud.transactions.dlq.v1 MESSAGES=10
+make inspect-dlq MESSAGES=10
 ```
 
 Inspect late-topic:
 
 ```bash
-make inspect-topic TOPIC=fraud.transactions.late.v1 MESSAGES=10
+make inspect-late-topic MESSAGES=10
 ```
 
 ## Simulate scenarios

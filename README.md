@@ -2,6 +2,13 @@
 
 `de-fraud-streaming-signals` is a streaming data platform project for near-real-time fraud and risk monitoring in a payments environment. It combines Kafka topics, Spark Structured Streaming, event-time processing, watermarking, checkpointing, DLQ isolation, duplicate-safe sinks, and operator-friendly recovery workflows.
 
+Key entrypoints:
+
+- streaming job: [`src/jobs/fraud_signals_stream.py`](src/jobs/fraud_signals_stream.py)
+- producer and scenarios: [`src/de_fraud_streaming_signals/producer/`](src/de_fraud_streaming_signals/producer/)
+- sink logic: [`src/de_fraud_streaming_signals/sink/postgres.py`](src/de_fraud_streaming_signals/sink/postgres.py)
+- operations docs: [`docs/README.md`](docs/README.md)
+
 ## 1. Problem
 
 A payment platform emits transaction events continuously. Fraud and risk teams need low-latency operational signals, not only a historical batch report. They need to answer questions such as:
@@ -174,6 +181,15 @@ make test
 make inspect-table TABLE=fraud_signal_events LIMIT=20
 make inspect-table TABLE=transaction_alerts LIMIT=20
 ```
+
+### Navigate the repo
+
+- docs index: [`docs/README.md`](docs/README.md)
+- architecture: [`docs/architecture.md`](docs/architecture.md)
+- runbook: [`docs/runbook.md`](docs/runbook.md)
+- streaming job: [`src/jobs/fraud_signals_stream.py`](src/jobs/fraud_signals_stream.py)
+- producer CLI: [`src/de_fraud_streaming_signals/cli.py`](src/de_fraud_streaming_signals/cli.py)
+- tests: [`tests/`](tests/)
 
 ## 6. Delivery / Processing Semantics
 

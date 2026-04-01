@@ -20,6 +20,7 @@ def test_readme_contains_required_sections() -> None:
 
 
 def test_streaming_reliability_assets_exist() -> None:
+    assert (ROOT / "docs" / "README.md").exists()
     assert (ROOT / "src" / "producer" / "mock_fraud_producer.py").exists()
     assert (ROOT / "src" / "jobs" / "fraud_signals_stream.py").exists()
     assert (ROOT / "src" / "de_fraud_streaming_signals" / "validation.py").exists()
