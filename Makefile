@@ -1,10 +1,20 @@
 PYTHON ?= python3
+SCENARIO ?= baseline
+TABLE ?= fraud_signal_events
+LIMIT ?= 20
+TOPIC ?= fraud.transactions.v1
+MESSAGES ?= 20
+SPARK_PACKAGES ?= org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.postgresql:postgresql:42.7.5
 
-.PHONY: bootstrap up down lint test validate ci help
+.PHONY: bootstrap install up down logs lint test validate ci spark-submit produce inspect-table inspect-topic help
 
 bootstrap:
 	@test -f .env || cp .env.example .env
+	@mkdir -p checkpoints/fraud-signals
 	@echo "Local environment prepared."
+
+install:
+	$(PYTHON) -m pip install -e ".[dev]"
 
 up: bootstrap
 	docker compose up -d --build
@@ -12,23 +22,48 @@ up: bootstrap
 down:
 	docker compose down --remove-orphans
 
+logs:
+	docker compose logs -f --tail=200
+
 lint:
 	$(PYTHON) -m compileall src tests scripts
+	@$(PYTHON) -m ruff check src tests scripts >/dev/null 2>&1 && $(PYTHON) -m ruff check src tests scripts || true
 
 test:
-	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
+	$(PYTHON) -m pytest -q
 
 validate:
 	$(PYTHON) scripts/validate_repo.py
+
+spark-submit:
+	docker compose exec spark-master /opt/bitnami/spark/bin/spark-submit \
+		--master spark://spark-master:7077 \
+		--packages $(SPARK_PACKAGES) \
+		/opt/project/src/jobs/fraud_signals_stream.py
+
+produce:
+	$(PYTHON) -m de_fraud_streaming_signals.cli produce --scenario $(SCENARIO)
+
+inspect-table:
+	$(PYTHON) -m de_fraud_streaming_signals.cli inspect --table $(TABLE) --limit $(LIMIT)
+
+inspect-topic:
+	docker compose exec kafka bash -lc "/opt/bitnami/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic $(TOPIC) --from-beginning --max-messages $(MESSAGES)"
 
 ci: lint test validate
 
 help:
 	@printf "%s\n" \
-	"bootstrap  - create .env from .env.example if missing" \
-	"up         - start local services with docker compose" \
-	"down       - stop local services" \
-	"lint       - syntax-check Python sources" \
-	"test       - run repository tests" \
-	"validate   - verify scaffold completeness" \
-	"ci         - run local CI suite"
+	"bootstrap     - create .env and local checkpoint directories" \
+	"install       - install local package and dev dependencies" \
+	"up            - start Kafka, Spark, and Postgres services" \
+	"down          - stop local services" \
+	"logs          - tail docker compose logs" \
+	"lint          - syntax-check sources and run ruff when available" \
+	"test          - run pytest suite" \
+	"validate      - verify repository structure and README sections" \
+	"spark-submit  - submit the Structured Streaming job to local Spark" \
+	"produce       - publish a scenario to Kafka (SCENARIO=name)" \
+	"inspect-table - print rows from Postgres result tables" \
+	"inspect-topic - read messages from a Kafka topic" \
+	"ci            - run local CI suite"

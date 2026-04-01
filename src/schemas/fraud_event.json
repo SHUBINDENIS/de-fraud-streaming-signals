@@ -3,17 +3,31 @@
   "required": [
     "event_id",
     "payment_id",
+    "merchant_id",
     "customer_id",
+    "card_fingerprint",
+    "country_code",
+    "currency",
+    "amount",
+    "status",
     "risk_score",
+    "payment_method",
     "event_time",
-    "signal_type"
+    "ingestion_time"
   ],
   "properties": {
     "event_id": { "type": "string" },
     "payment_id": { "type": "string" },
+    "merchant_id": { "type": "string" },
     "customer_id": { "type": "string" },
+    "card_fingerprint": { "type": "string" },
+    "country_code": { "type": "string" },
+    "currency": { "type": "string" },
+    "amount": { "type": "number" },
+    "status": { "type": "string", "enum": ["captured", "failed", "chargeback"] },
     "risk_score": { "type": "number" },
+    "payment_method": { "type": "string" },
     "event_time": { "type": "string", "format": "date-time" },
-    "signal_type": { "type": "string" }
+    "ingestion_time": { "type": "string", "format": "date-time" }
   }
 }
