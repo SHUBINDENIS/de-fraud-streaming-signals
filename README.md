@@ -1,6 +1,6 @@
 # de-fraud-streaming-signals
 
-`de-fraud-streaming-signals` is a production-style streaming repository for near-real-time fraud and risk monitoring in a payments platform. The project is built to show the engineering signals that matter in a serious portfolio repository: Kafka topics, Spark Structured Streaming, event-time processing, watermarking, checkpointing, DLQ isolation, duplicate-safe sinks, and operator-friendly recovery workflows.
+`de-fraud-streaming-signals` is a streaming data platform project for near-real-time fraud and risk monitoring in a payments environment. It combines Kafka topics, Spark Structured Streaming, event-time processing, watermarking, checkpointing, DLQ isolation, duplicate-safe sinks, and operator-friendly recovery workflows.
 
 ## 1. Problem
 
@@ -215,7 +215,7 @@ Expected operational scenarios:
 - checkpoint issue: operators may need to stop the job, inspect or reset checkpoint state, and replay from Kafka
 - Postgres sink failure: micro-batches fail visibly and are retried instead of silently dropped
 
-The recovery commands and inspection workflows are documented in [docs/runbook.md](/home/denis/de_projects/de-fraud-streaming-signals/docs/runbook.md).
+The recovery commands and inspection workflows are documented in [docs/runbook.md](docs/runbook.md).
 
 ## 8. Result Tables
 
