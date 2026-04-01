@@ -1,0 +1,5 @@
+[project]
+name = "de-fraud-streaming-signals"
+version = "0.1.0"
+description = "Streaming fraud signal scaffold with Kafka, Spark, DLQ, and idempotent sink design."
+requires-python = ">=3.12"

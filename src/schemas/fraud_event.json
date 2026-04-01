@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": [
+    "event_id",
+    "payment_id",
+    "customer_id",
+    "risk_score",
+    "event_time",
+    "signal_type"
+  ],
+  "properties": {
+    "event_id": { "type": "string" },
+    "payment_id": { "type": "string" },
+    "customer_id": { "type": "string" },
+    "risk_score": { "type": "number" },
+    "event_time": { "type": "string", "format": "date-time" },
+    "signal_type": { "type": "string" }
+  }
+}
